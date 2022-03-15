@@ -33,4 +33,23 @@ const blogSchema = new Schema({
   });
 </code>
 </pre>
-The schema of mongoose can be thought of like an object literal that defines what a class/MongoDB Model must look like and then we create objects from that 
+### Note that we can create a schema without making a model of it in DB, refer pointSchema 
+Example
+<pre>
+<code>
+const trackSchema=new mongoose.Schema({
+    userId:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'  //ref of other DB collection from which this userId has to match
+    },
+    
+    name: {
+        type: String, 
+        default: ''
+    },
+    locations:[pointSchema]    //pointSchema is other schema for which model is not made but it define the structure and types of data obj
+                               //that this locations array stores   
+})
+</code>
+</pre>
+
